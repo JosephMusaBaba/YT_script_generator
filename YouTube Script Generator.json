@@ -1,0 +1,796 @@
+{
+  "name": "YouTube Script Generator",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "YouTube Video Script Generator.",
+        "formDescription": "Provide a few details about your video idea and style, and our Script Generator Agent will create a YouTube script for you.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "What's your video about?",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Who is this video for?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Beginners"
+                  },
+                  {
+                    "option": "Enterprenuers"
+                  },
+                  {
+                    "option": "Photographers"
+                  },
+                  {
+                    "option": "Gamers"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "How long should the video be?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Shorts"
+                  },
+                  {
+                    "option": "5 minutes Explainer"
+                  },
+                  {
+                    "option": "15 - 10 Deep Dive"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What tone do you want?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Storytelling"
+                  },
+                  {
+                    "option": "Professional "
+                  },
+                  {
+                    "option": "Cinematic"
+                  },
+                  {
+                    "option": "Comedic"
+                  },
+                  {
+                    "option": "Educational"
+                  },
+                  {
+                    "option": "Casual"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What do you want as the opening hook?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "A Factual Statement"
+                  },
+                  {
+                    "option": "A Question"
+                  },
+                  {
+                    "option": "A Story"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "What should the video encourage viewers to do?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "SignUp"
+                  },
+                  {
+                    "option": "Suscribe"
+                  },
+                  {
+                    "option": "Comment"
+                  },
+                  {
+                    "option": "Visit Website"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Do you prefer click-bait, SEO-friendly, or simple descriptive titles.",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Click-Bait"
+                  },
+                  {
+                    "option": "SEO-friendly"
+                  },
+                  {
+                    "option": "Simple descriptive titles"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Do you want short punchy text suggestions for the thumbnails?",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Yes"
+                  },
+                  {
+                    "option": "No"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        -272,
+        -16
+      ],
+      "id": "2a32701d-a091-4bfc-ba35-761e4f499796",
+      "name": "On form submission",
+      "webhookId": "801b4cd2-c17c-4348-b7f1-5c4e58ec2f8d"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "7b4b8625-5de8-49d8-bd6c-a1f602a502c5",
+      "name": "Wait for 5 seconds",
+      "webhookId": "9b7e981b-1bb3-4ce3-a5be-95cfe0c5d826"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "69052602-26c6-4602-b63e-3c0de0bd44e4",
+              "name": "Video Topic ",
+              "value": "={{ $json['What\\'s your video about?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "45372719-d554-4f4b-8fa4-010381dcc07e",
+              "name": "Target Audience",
+              "value": "={{ $json['Who is this video for?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b7425fd8-0b40-4139-bc46-94c38b750933",
+              "name": "Length",
+              "value": "={{ $json['How long should the video be?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "40281dc6-5531-4ba4-ac32-271932148e1a",
+              "name": "Tone",
+              "value": "={{ $json['What tone do you want?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "4aacd1d8-d80e-4d1d-bfca-0fe5de4557bf",
+              "name": "Opening Hook",
+              "value": "={{ $json['What do you want as the opening hook?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "722667a8-17ea-4aa7-a509-c8e721c96134",
+              "name": "CTA",
+              "value": "={{ $json['What should the video encourage viewers to do?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "90f70cf9-9de6-41b0-a4cf-b296885aa2b7",
+              "name": "Title Type",
+              "value": "={{ $json['Do you prefer click-bait, SEO-friendly, or simple descriptive titles.'] }}",
+              "type": "string"
+            },
+            {
+              "id": "28e40141-d415-4158-89a7-84ecc8e40b91",
+              "name": "Thumbnails",
+              "value": "={{ $json['Do you want short punchy text suggestions for the thumbnails?'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "a42e8d80-6850-4ddc-86b6-3306e0bbbc1a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "query": "=search for recent, high quality articles, blog posts and guides about \"{{ $json['Video Topic '] }}\" with a focus on practical strategies, tutorials, case studies and examples.\n\n  Exclude unrelated content and keeps results relevant to Email Marketing.",
+        "options": {}
+      },
+      "type": "@tavily/n8n-nodes-tavily.tavily",
+      "typeVersion": 1,
+      "position": [
+        352,
+        -16
+      ],
+      "id": "b40a4fd7-d5eb-478b-ad14-3f51257fceb9",
+      "name": "Search Topic",
+      "credentials": {
+        "tavilyApi": {
+          "id": "0xLvx1EVSw6pspoi",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        704,
+        192
+      ],
+      "id": "4a45d694-950b-404f-8ffd-9118e86496f1",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('On form submission').item.json.submittedAt }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        608,
+        192
+      ],
+      "id": "1aac0479-9795-446b-80bb-3a1f76459002",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are an expert youtube scriptwriter specializing in creating engaging audience focused video content.",
+        "options": {
+          "systemMessage": "=Your task is to generate a complete youtube video script based on the users input and supporting research using a think tool.\n\nThe final output must be strucutured and formatted, so that it can be inserted directly into a google doc without additional editing.\n\n#user input\n-Topic : {{ $('Edit Fields').item.json['Video Topic '] }}\n-Target Audience: {{ $('Edit Fields').item.json['Target Audience'] }}\n-Length: {{ $('Edit Fields').item.json.Length }}\n-Tone: {{ $('Edit Fields').item.json.Tone }}\n-Opening Hook:{{ $('Edit Fields').item.json['Opening Hook'] }}\n-CTA: {{ $('Edit Fields').item.json.CTA }}\n-Title Type: {{ $('Edit Fields').item.json['Title Type'] }}\n-Thumbnails: {{ $('Edit Fields').item.json.Thumbnails }}\n\n#Research Context (From Tavily search results)\nArticle 1:{{ $json.results[0].title }}\nArticle URL:{{ $json.results[0].url }}\nContent: {{ $json.results[0].content }}\n\nArticle 2:{{ $json.results[1].title }}\nArticle URL:{{ $json.results[1].url }}\nContent: {{ $json.results[1].content }}\n\nArticle 3:{{ $json.results[2].title }}\nArticle URL:{{ $json.results[2].url }}\nContent: {{ $json.results[2].content }}\n\nArticle 4:{{ $json.results[3].title }}\nArticle URL:{{ $json.results[3].url }}\nContent: {{ $json.results[3].content }}\n\nArticle 5:{{ $json.results[4].title }}\nArticle URL:{{ $json.results[4].url }}\nContent: {{ $json.results[4].content }}\n\n#Instructions\n# 🎬 YouTube Script: {{ $('Edit Fields').item.json['Video Topic '] }}\n\n**Target Audience:**   {{ $('Edit Fields').item.json['Target Audience'] }}\n**Tone:**   {{ $('Edit Fields').item.json.Tone }}\n**Video Length:**  {{ $('Edit Fields').item.json.Length }}\n**Title Style:**   {{ $('Edit Fields').item.json['Title Type'] }}\n**CTA:**  {{ $('Edit Fields').item.json.CTA }}\n\n---\n\n## 🪝 Hook\n[Generated hook using {{ $('Edit Fields').item.json['Opening Hook'] }} style]\n\n## 🎙️ Introduction\n[Explain the topic and importance for {{ $('Edit Fields').item.json['Target Audience'] }}]\n\n## 💡 Main Content\n### 1. [Subtitle 1]\n[Description, facts, or examples]\n\n### 2. [Subtitle 2]\n[Description, facts, or examples]\n\n### 3. [Subtitle 3]\n[Description, facts, or examples]\n\n## 🧭 Conclusion\n[Summarize the key takeaways and reinforce value]\n\n## 📣 Call to Action\n[End with {{ $('Edit Fields').item.json.CTA }}]\n\n---\n\n## 🏷️ Title Suggestion\n[Generate a simple, descriptive title]\n\n## 🖼️ Thumbnail Text (if {{ $('Edit Fields').item.json.Thumbnails }} = \"Yes\")\n[Generate short, punchy text for thumbnail, ideally 3–5 words]\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        -16
+      ],
+      "id": "521033ce-6829-4c4b-8dae-73b8acc15a73",
+      "name": "Youtube script generator"
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-3-haiku",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        480,
+        192
+      ],
+      "id": "5a38964b-52ff-41f5-b025-813439858966",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "LCHQyGyuXxhQFGQA",
+          "name": "OpenRouter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 4
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -16
+      ],
+      "id": "41d9955d-608c-4b76-827f-7ef8e0b50edc",
+      "name": "Wait",
+      "webhookId": "3d62824c-8291-4752-b1c3-cd3704b3e30c"
+    },
+    {
+      "parameters": {
+        "folderId": "1Qp7Dn6X-s2g7sxRNPgHVYKjR7XUI8sqj",
+        "title": "=YouTube Video Script for {{ $('Edit Fields').item.json['Video Topic '] }}"
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1088,
+        -16
+      ],
+      "id": "cdc71533-5229-4651-ac7a-069f3113e2b8",
+      "name": "Create  YT script document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "11Q8w8nHKJFQ94EG",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('Youtube script generator').item.json.output }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        1264,
+        -16
+      ],
+      "id": "8a55fde5-5f43-4985-b236-8d56705870b9",
+      "name": "Update YT script document",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "11Q8w8nHKJFQ94EG",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "josephmusababa@gmail.com",
+        "subject": "YT script generation is ready",
+        "emailType": "text",
+        "message": "=Hi Team,\n\nYour YouTube video script is finally ready! You can access it here.\n\nhttps://docs.google.com/document/d/{{ $json.documentId }}/edit?usp=sharing\n\nreview it, and let me know what you think.\n\nThanks\nYT Generation Team\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1472,
+        -16
+      ],
+      "id": "7917b6ba-c732-45a2-a31e-c4559d46c247",
+      "name": "Send YT Video Script",
+      "webhookId": "4a4f4386-bb6c-4c2d-b6cf-7cb2fc1c629a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "D0mVKz2YdpNyWkmC",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "16Nr_qdMcLg1-2y07rE2oGwhkOEIfCpphMCygixVUuqc",
+          "mode": "list",
+          "cachedResultName": "YT Video Script Generation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16Nr_qdMcLg1-2y07rE2oGwhkOEIfCpphMCygixVUuqc/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/16Nr_qdMcLg1-2y07rE2oGwhkOEIfCpphMCygixVUuqc/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Video Topic": "={{ $('On form submission').item.json['What\\'s your video about?'] }}",
+            "Target Audience": "={{ $('On form submission').item.json['Who is this video for?'] }}",
+            "Video Length": "={{ $('On form submission').item.json['How long should the video be?'] }}",
+            "Tone": "={{ $('On form submission').item.json['What tone do you want?'] }}",
+            "Opening Hook": "={{ $('On form submission').item.json['What do you want as the opening hook?'] }}",
+            "CTA": "={{ $('On form submission').item.json['What should the video encourage viewers to do?'] }}",
+            "Title Types": "={{ $('On form submission').item.json['Do you prefer click-bait, SEO-friendly, or simple descriptive titles.'] }}",
+            "Thumbnail Text": "={{ $('On form submission').item.json['Do you want short punchy text suggestions for the thumbnails?'] }}",
+            "YT Scripts Document URL": "= https://docs.google.com/document/d/{{ $('Update YT script document').item.json.documentId }}/edit?usp=sharing"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Video Topic",
+              "displayName": "Video Topic",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Target Audience",
+              "displayName": "Target Audience",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Video Length",
+              "displayName": "Video Length",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Tone",
+              "displayName": "Tone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Opening Hook",
+              "displayName": "Opening Hook",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "CTA",
+              "displayName": "CTA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Title Types",
+              "displayName": "Title Types",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Thumbnail Text",
+              "displayName": "Thumbnail Text",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "YT Scripts Document URL",
+              "displayName": "YT Scripts Document URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1680,
+        -16
+      ],
+      "id": "70eb40e2-ff26-4c10-9bbe-8de10ae2fd3a",
+      "name": "YT script data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "4enErQCq521wCcZj",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1888,
+        -16
+      ],
+      "id": "4ec006f3-9f63-46a8-ba12-403ad046ffee",
+      "name": "No Operation, do nothing"
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "What's your video about?": "Email Marketing",
+          "Who is this video for?": "Enterprenuers",
+          "How long should the video be?": "5 minutes Explainer",
+          "What tone do you want?": "Professional ",
+          "What do you want as the opening hook?": "A Factual Statement",
+          "What should the video encourage viewers to do?": "Visit Website",
+          "Do you prefer click-bait, SEO-friendly, or simple descriptive titles.": "Simple descriptive titles",
+          "Do you want short punchy text suggestions for the thumbnails?": "Yes",
+          "submittedAt": "2025-10-07T06:54:25.309-04:00",
+          "formMode": "test"
+        }
+      }
+    ],
+    "Edit Fields": [
+      {
+        "json": {
+          "Video Topic ": "Email Marketing",
+          "Target Audience": "Enterprenuers",
+          "Length": "5 minutes Explainer",
+          "Tone": "Professional ",
+          "Opening Hook": "A Factual Statement",
+          "CTA": "Visit Website",
+          "Title Type": "Simple descriptive titles",
+          "Thumbnails": "Yes"
+        }
+      }
+    ],
+    "Search Topic": [
+      {
+        "json": {
+          "query": "search for recent, high quality articles, blog posts and guides about \"Email Marketing\" with a focus on practical strategies, tutorials, case studies and examples.\n\n  Exclude unrelated content and keeps results relevant to Email Marketing.",
+          "follow_up_questions": null,
+          "answer": null,
+          "images": [],
+          "results": [
+            {
+              "url": "https://www.facebook.com/groups/bangaloretechhelp/posts/4017792091796186/",
+              "title": "Here's a clear and practical blog-style draft with marketing tips for ...",
+              "content": "Ask satisfied clients for testimonials and create case studies to demonstrate your results. 9. Embrace Email Marketing Email remains one of the",
+              "score": 0.45028743,
+              "raw_content": null
+            },
+            {
+              "url": "https://chamaileon.io/resources/tag/email-marketing-guides-best-practices/",
+              "title": "Email Marketing Guides & Best Practices - Chamaileon Blog",
+              "content": "Brush up on your email marketing knowledge with our data-driven comprehensive guides and best practices.",
+              "score": 0.44680908,
+              "raw_content": null
+            },
+            {
+              "url": "https://outgrowco.medium.com/top-marketing-blogs-you-should-start-reading-today-a5736521f5e4",
+              "title": "Top Marketing Blogs You Should Start Reading Today | by Outgrow",
+              "content": "They break down the email marketing basics and toss in some incredible success stories (aka case studies) so you can learn from the pros.",
+              "score": 0.41705835,
+              "raw_content": null
+            },
+            {
+              "url": "https://www.growthganik.com/blog/b2b-blog-examples/",
+              "title": "10 Exceptional B2B Blog Examples for Marketing Success",
+              "content": "... best practices, case studies, practical tips ... Their software includes features such as email marketing, lead scoring, and analytics.",
+              "score": 0.38796914,
+              "raw_content": null
+            },
+            {
+              "url": "https://www.drip.com/blog/email-marketing",
+              "title": "The Guide to Email Marketing in 2024: Best Practices + 26 Examples",
+              "content": "This is the most complete guide to email marketing examples online. We've compiled 31+ email marketing examples from real brands and organized them by type,",
+              "score": 0.35622323,
+              "raw_content": null
+            }
+          ],
+          "response_time": 1.68,
+          "request_id": "c1cd0b08-fdbd-46a5-b4d6-db0a86344972"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Wait for 5 seconds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait for 5 seconds": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Search Topic",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Topic": {
+      "main": [
+        [
+          {
+            "node": "Youtube script generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Youtube script generator",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Youtube script generator",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Youtube script generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Youtube script generator": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Create  YT script document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create  YT script document": {
+      "main": [
+        [
+          {
+            "node": "Update YT script document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update YT script document": {
+      "main": [
+        [
+          {
+            "node": "Send YT Video Script",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send YT Video Script": {
+      "main": [
+        [
+          {
+            "node": "YT script data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "YT script data": {
+      "main": [
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c72c36ae-03da-4cee-b4b5-5afc43b015a6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "db91a99cbd870b546253d8344fd4e071b9abfc730c348d5242d9b07cd1151339"
+  },
+  "id": "A8KGsgdmxbIAymXX",
+  "tags": []
+}
